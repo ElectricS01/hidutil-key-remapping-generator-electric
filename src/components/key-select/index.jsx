@@ -1,7 +1,7 @@
-import React from 'react';
+import { keyToValueId } from '../../helpers';
 import keys from '../../helpers/keys';
 
-const KeySelect = ({ value, currentKeyMaps, ...props }) => {
+const KeySelect = ({ value = '', currentKeyMaps, ...props }) => {
   let availableKeys = [...keys];
   
   if (currentKeyMaps) {
@@ -24,6 +24,9 @@ const KeySelect = ({ value, currentKeyMaps, ...props }) => {
       {...props}
     >
       <option value=""></option>
+      {value && !availableKeys.some(group => group.keys.some(key => key.hex.toString(16) === value)) && (
+        <option value={value}>Custom HID key ({keyToValueId(value)})</option>
+      )}
       
       {availableKeys.map((group) => (
         <optgroup

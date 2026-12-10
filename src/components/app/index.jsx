@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import ConfigImport from '../config-import';
 import Header from '../header';
 import Form from '../form';
 import Result from '../result';
@@ -6,7 +7,7 @@ import { getKeysFromStorage, saveKeysToStorage } from '../../helpers/storage';
 import './app.css';
 
 const App = () => {
-  const [keyMaps, setKeyMaps] = useState(getKeysFromStorage() || [{}]);
+  const [keyMaps, setKeyMaps] = useState(() => getKeysFromStorage() || [{}]);
 
   useEffect(() => {
     saveKeysToStorage(keyMaps);
@@ -21,6 +22,8 @@ const App = () => {
       </a>
 
       <Header />
+
+      <ConfigImport onImport={(mappings) => setKeyMaps(mappings.length ? mappings : [{}])} />
 
       <Form
         keyMaps={keyMaps}

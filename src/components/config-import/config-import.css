@@ -1,0 +1,22 @@
+.config-import {
+  margin-bottom: 24px;
+}
+
+.config-import summary {
+  cursor: pointer;
+}
+
+.config-import label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.config-import input,
+.config-import textarea {
+  display: block;
+}
+
+.config-import textarea {
+  width: 100%;
+  font: inherit;
+}

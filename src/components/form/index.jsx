@@ -1,4 +1,3 @@
-import React from 'react';
 import KeySelect from '../key-select';
 import './form.css';
 
@@ -25,6 +24,7 @@ const Form = ({ keyMaps, setKeyMaps }) => {
           >
             <KeySelect
               className="form__row__select"
+              aria-label={`From key ${keyMapIndex + 1}`}
               name="from"
               currentKeyMaps={keyMaps}
               value={keyMap.from && keyMap.from.toString(16)}
@@ -35,6 +35,7 @@ const Form = ({ keyMaps, setKeyMaps }) => {
 
             <KeySelect
               className="form__row__select"
+              aria-label={`To key ${keyMapIndex + 1}`}
               name="to"
               value={keyMap.to && keyMap.to.toString(16)}
               onChange={(e) => {
